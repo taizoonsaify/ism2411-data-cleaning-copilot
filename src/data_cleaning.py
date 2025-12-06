@@ -25,12 +25,13 @@ def clean_column_names(df):
     df = df.copy()
     df.columns = df.columns.str.strip().str.lower().str.replace(' ', '_')
 
-    # Clean extra spaces from product and category names
+    # Clean product names: remove extra space and fix capitalization
     if "prodname" in df.columns:
-        df["prodname"] = df["prodname"].astype(str).str.strip()
+        df["prodname"] = df["prodname"].astype(str).str.strip().str.title().str.replace(r"\s+", " ", regex=True)
 
+    # Clean category names: remove extra space and quotes and fix capitalization
     if "category" in df.columns:
-        df["category"] = df["category"].astype(str).str.strip()
+        df["category"] = df["category"].astype(str).str.strip().str.title().str.replace(r"\s+", " ", regex=True).str.replace('"', '')
 
     return df
 
